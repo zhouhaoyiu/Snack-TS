@@ -1,6 +1,5 @@
 const path = require('path')
 const HTMLWebpackPlugin = require('html-webpack-plugin')
-const { CleanWebpackPlugin } = require('clean-webpack-plugin')
 
 module.exports = {
   mode:'production',
@@ -10,6 +9,7 @@ module.exports = {
     port:8084
     },
   output: {
+    clean: true,
     path: path.resolve(__dirname, 'dist'),
     filename: "bundle.js",
     environment:{
@@ -67,7 +67,6 @@ module.exports = {
     ]
   },
   plugins:[
-    new CleanWebpackPlugin(),
     new HTMLWebpackPlugin({
       template:"./src/index.html"
     }
