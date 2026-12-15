@@ -1,4 +1,4 @@
-import Snake from "./snack";
+import Snake from "./Snack";
 import Food from "./Food";
 import ScorePanel from "./ScorePanel";
 class GameControl {
@@ -59,7 +59,7 @@ class GameControl {
       this.snake.X = X
       this.snake.Y = Y
     } catch (e) {
-      alert(e.message)
+      alert(e instanceof Error ? e.message : String(e))
       this.isLive = false
     }
     setTimeout(this.run.bind(this), 300 - (this.scorePanel.level - 1) * 30);
